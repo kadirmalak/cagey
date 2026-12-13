@@ -1,0 +1,11 @@
+{
+  "models": [
+    {"id": "gpt-6.2-sol", "name": "GPT-6.2-Sol", "description": "Everyday coding, code explanations, and reviews", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6.2-astra", "name": "GPT-6.2-Astra", "description": "Complex debugging and changes across services", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6.1-sol", "name": "GPT-6.1-Sol", "description": "Repeated, long-running work", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6.1-terra", "name": "GPT-6.1 Terra", "description": "Fast writing and visual tasks", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6-astra", "name": "GPT-6-Astra", "description": "Complex work across code, apps, and research", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6-luna", "name": "GPT-6-Luna", "description": "Focused, repeatable tasks", "efforts": ["low", "medium", "high", "xhigh", "max"]}
+  ],
+  "defaultEfforts": ["low", "medium", "high", "xhigh", "max", "ultra"]
+}

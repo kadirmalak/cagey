@@ -1,0 +1,59 @@
+<idea-plugin>
+    <id>io.github.kadirmalak.cagey</id>
+    <name>Cagey</name>
+    <vendor url="https://github.com/kadirmalak">Kadir Malak</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+            serviceImplementation="io.github.kadirmalak.cagey.settings.SettingsState"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="io.github.kadirmalak.cagey.settings.SettingsConfigurable"
+            id="io.github.kadirmalak.cagey.settings.SettingsConfigurable"
+            displayName="Cagey"/>
+        <projectService
+            serviceImplementation="io.github.kadirmalak.cagey.settings.ProjectAgentState"/>
+        <projectService
+            serviceImplementation="io.github.kadirmalak.cagey.ui.SessionService"/>
+        <toolWindow
+            id="Cagey"
+            anchor="right"
+            factoryClass="io.github.kadirmalak.cagey.ui.SidePaneFactory"/>
+    </extensions>
+
+    <actions>
+        <group id="Cagey.EditorGroup" text="Cagey" popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <action
+                id="Cagey.ExplainSelectionBasic"
+                class="io.github.kadirmalak.cagey.action.ExplainSelectionAction$Basic"
+                text="Explain Selection (Basic)"
+                description="Ask Cagey for a basic explanation of the selected code">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift 1"/>
+            </action>
+            <action
+                id="Cagey.ExplainSelection"
+                class="io.github.kadirmalak.cagey.action.ExplainSelectionAction$Detailed"
+                text="Explain Selection (Detailed)"
+                description="Ask Cagey how the selected code fits into the codebase">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift 2"/>
+            </action>
+            <action
+                id="Cagey.ExplainSelectionHelp"
+                class="io.github.kadirmalak.cagey.action.ExplainSelectionAction$Help"
+                text="Explain Selection (Help)"
+                description="Ask Cagey for help understanding the selected code">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift 3"/>
+            </action>
+            <action
+                id="Cagey.AskSelection"
+                class="io.github.kadirmalak.cagey.action.AskSelectionAction"
+                text="Ask Cagey About Selection..."
+                description="Open Cagey side pane with the current selection and enter a custom question">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift Q"/>
+            </action>
+        </group>
+    </actions>
+</idea-plugin>

@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+.kotlin/
+.DS_Store
+out/
+.serena
+plugin/bin/
+plugin/build/
+plugin/.intellijPlatform/
+**/__pycache__/
+*.pyc
+*.iml
+.venv/
+venv/
