@@ -113,6 +113,18 @@ python3 -m unittest discover -s bridge/tests -v
 cd plugin && ./gradlew test
 ```
 
+`./gradlew verifyPlugin` checks the plugin against the IDE versions listed in `plugin/build.gradle.kts`. It downloads each IDE the first time, over 1 GB in all.
+
+### Releasing
+
+1. Set `version` in `plugin/build.gradle.kts` and commit.
+2. Push a matching tag, for example `git tag v0.1.3 && git push origin v0.1.3`.
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml) then runs the tests and `verifyPlugin`, and attaches the plugin zip to a GitHub Release. It stops if the tag doesn't match `version`. It uses these repository secrets when they're set:
+
+- `PUBLISH_TOKEN`: a JetBrains Marketplace token. With it, the workflow also publishes to the Marketplace. Upload the first version to the Marketplace by hand before setting it.
+- `CERTIFICATE_CHAIN`, `PRIVATE_KEY`, `PRIVATE_KEY_PASSWORD`: the plugin signing certificate and key. With them, the workflow signs the plugin.
+
 ## License
 
 Copyright 2026 Kadir Malak. Licensed under the [Apache License 2.0](LICENSE).
