@@ -45,9 +45,11 @@ import java.util.Map;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class SettingsConfigurable implements Configurable {
@@ -519,17 +521,23 @@ public class SettingsConfigurable implements Configurable {
             modelChoices = new DefaultComboBoxModel<>(catalog.modelIdsWithDefault().toArray(String[]::new));
             modelCombo = new ComboBox<>(modelChoices);
             modelCombo.setEditable(true);
-            modelCombo.setRenderer(SimpleListCellRenderer.create(
-                    defaultLabel,
-                    id -> id.isBlank() ? defaultLabel : catalog.displayNameFor(id)
-            ));
+            modelCombo.setRenderer(new SimpleListCellRenderer<String>() {
+                @Override
+                public void customize(@NotNull JList<? extends String> list, String id, int index,
+                                      boolean selected, boolean hasFocus) {
+                    setText(id == null || id.isBlank() ? defaultLabel : catalog.displayNameFor(id));
+                }
+            });
             effortCombo = new ComboBox<>();
             // The effort box has no label of its own on the page.
             effortCombo.setToolTipText("Reasoning effort");
-            effortCombo.setRenderer(SimpleListCellRenderer.create(
-                    "Default",
-                    effort -> effort.isBlank() ? "Default" : effort
-            ));
+            effortCombo.setRenderer(new SimpleListCellRenderer<String>() {
+                @Override
+                public void customize(@NotNull JList<? extends String> list, String effort, int index,
+                                      boolean selected, boolean hasFocus) {
+                    setText(effort == null || effort.isBlank() ? "Default" : effort);
+                }
+            });
             modelCombo.addActionListener(e -> refreshOnModelChange());
             modelCombo.getEditor().getEditorComponent().addFocusListener(new FocusAdapter() {
                 @Override

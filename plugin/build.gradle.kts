@@ -64,6 +64,8 @@ intellijPlatform {
         ides {
             create(IntelliJPlatformType.IntellijIdeaCommunity, "2023.2.8")
             create(IntelliJPlatformType.IntellijIdeaCommunity, "2025.2.6")
+            // Community stopped at 2025.2; 2025.3+ ships as one unified IntelliJ IDEA.
+            create(IntelliJPlatformType.IntellijIdea, "2026.3.1")
         }
     }
 

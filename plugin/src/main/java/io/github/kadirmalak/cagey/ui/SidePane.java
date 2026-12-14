@@ -42,11 +42,13 @@ import javax.swing.BoxLayout;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JEditorPane;
+import javax.swing.JList;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollBar;
 import javax.swing.event.HyperlinkEvent;
+import org.jetbrains.annotations.NotNull;
 
 public class SidePane extends JPanel implements Disposable {
 
@@ -431,10 +433,18 @@ public class SidePane extends JPanel implements Disposable {
         JBPopupFactory.getInstance()
                 .createPopupChooserBuilder(files)
                 .setTitle("Choose File")
-                .setRenderer(SimpleListCellRenderer.<VirtualFile>create("", f -> {
-                    String relative = projectDir != null ? VfsUtilCore.getRelativePath(f, projectDir) : null;
-                    return relative != null ? relative : f.getPath();
-                }))
+                .setRenderer(new SimpleListCellRenderer<VirtualFile>() {
+                    @Override
+                    public void customize(@NotNull JList<? extends VirtualFile> list, VirtualFile f, int index,
+                                          boolean selected, boolean hasFocus) {
+                        if (f == null) {
+                            setText("");
+                            return;
+                        }
+                        String relative = projectDir != null ? VfsUtilCore.getRelativePath(f, projectDir) : null;
+                        setText(relative != null ? relative : f.getPath());
+                    }
+                })
                 .setItemChosenCallback(f -> openFileAtLine(f, line))
                 .createPopup()
                 .showInFocusCenter();
