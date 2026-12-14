@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.github.kadirmalak"
-version = "0.1.2"
+version = "0.1.3"
 
 repositories {
     mavenCentral()
@@ -81,6 +81,16 @@ intellijPlatform {
     }
 
     buildSearchableOptions = false
+}
+
+// runIde uses the 2023.2 compile target; this runs the plugin in a current IDE.
+intellijPlatformTesting {
+    runIde {
+        register("runIdeLatest") {
+            type = IntelliJPlatformType.IntellijIdea
+            version = "2026.3.1"
+        }
+    }
 }
 
 tasks.processResources {

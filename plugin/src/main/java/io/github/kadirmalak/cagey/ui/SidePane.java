@@ -5,6 +5,8 @@ import io.github.kadirmalak.cagey.settings.SettingsState;
 import com.intellij.icons.AllIcons;
 import com.intellij.ide.BrowserUtil;
 import com.intellij.openapi.Disposable;
+import com.intellij.openapi.application.ModalityState;
+import com.intellij.openapi.application.ReadAction;
 import com.intellij.openapi.editor.colors.EditorColorsManager;
 import com.intellij.openapi.fileEditor.OpenFileDescriptor;
 import com.intellij.openapi.options.ShowSettingsUtil;
@@ -23,6 +25,7 @@ import com.intellij.ui.SimpleListCellRenderer;
 import com.intellij.ui.components.JBLabel;
 import com.intellij.ui.components.JBScrollPane;
 import com.intellij.ui.components.JBTextField;
+import com.intellij.util.concurrency.AppExecutorUtil;
 import com.intellij.util.ui.JBUI;
 import com.intellij.util.ui.UIUtil;
 import io.github.kadirmalak.cagey.docker.ResolvedContainer;
@@ -403,29 +406,33 @@ public class SidePane extends JPanel implements Disposable {
         if (resolvedPath != null) {
             vf = LocalFileSystem.getInstance().refreshAndFindFileByNioFile(resolvedPath);
         }
-        // Fallback for references that omit leading directories: bare filenames (`OrderService.java:42`)
-        // or shortened paths (`ui/OrderController.java:7`). Match project files by name, then by path suffix.
-        if (vf == null) {
-            List<VirtualFile> matches = FilenameIndex.getVirtualFilesByName(
-                            MarkdownLinkRenderer.shortenPathLabel(relativePath),
-                            GlobalSearchScope.projectScope(project)
-                    ).stream()
-                    .filter(f -> MarkdownLinkRenderer.endsWithPathSegments(f.getPath(), relativePath))
-                    .sorted(Comparator.comparing(VirtualFile::getPath))
-                    .toList();
-            if (matches.size() > 1) {
-                chooseAndOpenFile(matches, line);
-                return;
-            }
-            if (matches.size() == 1) {
-                vf = matches.get(0);
-            }
-        }
-        if (vf == null) {
-            statusLabel.setText("File not found in project: " + relativePath);
+        if (vf != null) {
+            openFileAtLine(vf, line);
             return;
         }
-        openFileAtLine(vf, line);
+        // Fallback for references that omit leading directories: bare filenames (`OrderService.java:42`)
+        // or shortened paths (`ui/OrderController.java:7`). Match project files by name, then by path suffix.
+        // The file index needs a read action, and newer IDEs no longer grant one implicitly on the EDT,
+        // so search in a background read action (after indexing finishes) and act on the result on the EDT.
+        ReadAction.nonBlocking(() -> FilenameIndex.getVirtualFilesByName(
+                                MarkdownLinkRenderer.shortenPathLabel(relativePath),
+                                GlobalSearchScope.projectScope(project)
+                        ).stream()
+                        .filter(f -> MarkdownLinkRenderer.endsWithPathSegments(f.getPath(), relativePath))
+                        .sorted(Comparator.comparing(VirtualFile::getPath))
+                        .toList())
+                .inSmartMode(project)
+                .expireWith(this)
+                .finishOnUiThread(ModalityState.defaultModalityState(), matches -> {
+                    if (matches.isEmpty()) {
+                        statusLabel.setText("File not found in project: " + relativePath);
+                    } else if (matches.size() == 1) {
+                        openFileAtLine(matches.get(0), line);
+                    } else {
+                        chooseAndOpenFile(matches, line);
+                    }
+                })
+                .submit(AppExecutorUtil.getAppExecutorService());
     }
 
     private void chooseAndOpenFile(List<VirtualFile> files, int line) {
