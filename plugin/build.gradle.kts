@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.github.kadirmalak"
-version = "0.1.3"
+version = "0.1.4"
 
 repositories {
     mavenCentral()
@@ -46,7 +46,7 @@ intellijPlatform {
         version = project.version.toString()
         // Written into plugin.xml at build time; the Marketplace page shows it.
         description = """
-            Select code in any editor and ask agy, Claude Code, or Codex, running in a Docker container,
+            Select code in any editor and ask Antigravity, Claude Code, or Codex, running in a Docker container,
             to explain how it fits into the codebase. Answers stream into a side pane with clickable
             <code>file:line</code> navigation.
         """.trimIndent()

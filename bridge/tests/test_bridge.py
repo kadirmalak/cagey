@@ -417,8 +417,8 @@ class BridgeUnitTests(unittest.TestCase):
         self.assertEqual(
             events,
             [
-                {"type": "status", "message": "Starting agy..."},
-                {"type": "status", "message": "Connected to agy..."},
+                {"type": "status", "message": "Starting Antigravity..."},
+                {"type": "status", "message": "Connected to Antigravity..."},
                 {"type": "status", "message": "Running grep_search..."},
                 {"type": "delta", "markdown": "Hello "},
                 {"type": "delta", "markdown": "world"},
@@ -550,7 +550,7 @@ class BridgeUnitTests(unittest.TestCase):
             self.assertEqual(len(spawned), 1)
             self.assertEqual(len(spawned[0].received_frames), 2)
             self.assertTrue(
-                any(ev.get("type") == "status" and "Sending to warm agy" in str(ev.get("message")) for ev in events2)
+                any(ev.get("type") == "status" and "Sending to warm Antigravity" in str(ev.get("message")) for ev in events2)
             )
 
             req3 = bridge.BridgeRequest(

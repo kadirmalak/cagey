@@ -1,6 +1,6 @@
 # Cagey Bridge (`cagey_bridge.py`)
 
-Lightweight Python 3 (stdlib-only) bridge for agy, Claude Code, and Codex. The IntelliJ plugin invokes it via `docker exec -i` and exchanges v1 NDJSON messages over `stdin`/`stdout`.
+Lightweight Python 3 (stdlib-only) bridge for Antigravity (`agy`), Claude Code, and Codex. The IntelliJ plugin invokes it via `docker exec -i` and exchanges v1 NDJSON messages over `stdin`/`stdout`.
 
 ## Container Setup
 

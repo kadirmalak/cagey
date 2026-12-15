@@ -1,6 +1,8 @@
 # Cagey
 
-Cagey is an IntelliJ plugin that asks a coding agent about the code you select. The agent can be agy, [Claude Code](https://github.com/anthropics/claude-code) or [Codex](https://github.com/openai/codex), and it runs inside a Docker container, one per project. Answers stream into a side pane, and their `file:line` references open in the editor when clicked.
+JetBrains IDE plugin for coding agents that run sandboxed in Docker containers.
+
+Select code and ask a coding agent about it. The agent can be [Antigravity](https://antigravity.google), [Claude Code](https://github.com/anthropics/claude-code) or [Codex](https://github.com/openai/codex), and it runs inside a Docker container, one per project. Answers stream into a side pane, and their `file:line` references open in the editor when clicked.
 
 The agents run with full permissions, but only inside the container, so they see only what you give the container.
 
@@ -63,7 +65,7 @@ The command runs from the project root without a shell, and `~` at the start of 
   | `Alt+Shift+3` | **Explain Selection (Help)**: "Help me understand the selected code." |
   | `Alt+Shift+Q` | **Ask Cagey About Selection...**: attach the selection and type your own question |
 
-- **Choose the agent** in the side pane's **Agent** box. Each project remembers its own choice, and agy is the default. A container runs one agent at a time. Switching agents restarts the container with the new agent's start command, and cancels any request that's still running.
+- **Choose the agent** in the side pane's **Agent** box. Each project remembers its own choice, and Antigravity (`agy`) is the default. A container runs one agent at a time. Switching agents restarts the container with the new agent's start command, and cancels any request that's still running.
 - **Start and stop the container** from the side pane's container menu. Closing the project or the IDE stops its container.
 - **Conversations continue.** Each agent keeps one conversation per project, and it carries on after the IDE or the container restarts. **New Conversation** starts a fresh one. Conversations are saved in `.cagey/session.json` in the project, and that folder excludes itself from git.
 - **Continue in a terminal.** Each entry in `.cagey/session.json` has a `resumeCommand`. Run it in the container from the workspace path:

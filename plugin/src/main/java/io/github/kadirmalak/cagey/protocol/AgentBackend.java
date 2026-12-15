@@ -1,7 +1,7 @@
 package io.github.kadirmalak.cagey.protocol;
 
 public enum AgentBackend {
-    AGY("agy", "agy"),
+    AGY("agy", "Antigravity"),
     CODEX("codex", "Codex"),
     CLAUDE("claude", "Claude");
 

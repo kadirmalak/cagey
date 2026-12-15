@@ -239,7 +239,7 @@ def translate_agy_event(
         conv_id = raw_event.get("conversation_id")
         if conv_id:
             state.conversation_id = str(conv_id)
-        return [{"type": "status", "message": "Connected to agy..."}]
+        return [{"type": "status", "message": "Connected to Antigravity..."}]
 
     if event_kind == "step_update":
         step = raw_event.get("step_update")
@@ -273,7 +273,7 @@ def translate_agy_event(
             state.conversation_id = str(conv_id)
         status = str(res.get("status") or "").upper()
         if status and status != "SUCCESS":
-            err_msg = str(res.get("error") or f"agy finished with status {status}")
+            err_msg = str(res.get("error") or f"Antigravity finished with status {status}")
             return [{"type": "error", "code": "AGENT_FAILED", "message": err_msg}]
 
         events: list[dict[str, Any]] = []
@@ -711,7 +711,7 @@ class PersistentStreamJsonWorker(abc.ABC):
 class AgyAdapter(StreamJsonCliAdapter):
     """One-shot agy invocation adapter (spawns a fresh agy process per turn)."""
 
-    label = "agy"
+    label = "Antigravity"
 
     def _build_command(self, prompt: str, req: BridgeRequest) -> list[str]:
         return build_agy_command(prompt, env=self._env, config=req.config)
@@ -723,7 +723,7 @@ class AgyAdapter(StreamJsonCliAdapter):
 class PersistentAgyWorker(PersistentStreamJsonWorker):
     """Keeps one agy conversation for the container, served by a warm `agy --input-format stream-json` process."""
 
-    label = "agy"
+    label = "Antigravity"
 
     def _build_command(self, conversation_id: str | None, config: AgentConfig) -> list[str]:
         return build_agy_persistent_command(conversation_id=conversation_id, env=self._env, config=config)
@@ -767,10 +767,10 @@ class PersistentAgyWorker(PersistentStreamJsonWorker):
                 for ev in events:
                     if ev.get("type") == "error":
                         raise BridgeError(str(ev.get("code") or "AGENT_FAILED"), str(ev.get("message") or ""))
-                raise BridgeError("AGENT_FAILED", "agy exited before initialization completed.")
+                raise BridgeError("AGENT_FAILED", "Antigravity exited before initialization completed.")
 
         rc = proc.wait()
-        detail = self._stderr_tail.text(STDERR_TAIL_WAIT_SECONDS) or f"agy exited during startup with code {rc}"
+        detail = self._stderr_tail.text(STDERR_TAIL_WAIT_SECONDS) or f"Antigravity exited during startup with code {rc}"
         self._stop_locked()
         raise BridgeError("AGENT_FAILED", detail)
 
