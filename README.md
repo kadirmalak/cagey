@@ -119,7 +119,7 @@ cd plugin && ./gradlew test
 
 ### Releasing
 
-1. Set `version` in `plugin/build.gradle.kts` and commit.
+1. Set `version` and `changeNotes` in `plugin/build.gradle.kts` and commit.
 2. Push a matching tag, for example `git tag v0.1.3 && git push origin v0.1.3`.
 
 [`.github/workflows/release.yml`](.github/workflows/release.yml) then runs the tests and `verifyPlugin`, and attaches the plugin zip to a GitHub Release. It stops if the tag doesn't match `version`. It uses these repository secrets when they're set:

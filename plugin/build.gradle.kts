@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.github.kadirmalak"
-version = "0.1.4"
+version = "0.1.5"
 
 repositories {
     mavenCentral()
@@ -46,9 +46,15 @@ intellijPlatform {
         version = project.version.toString()
         // Written into plugin.xml at build time; the Marketplace page shows it.
         description = """
-            Select code in any editor and ask Antigravity, Claude Code, or Codex, running in a Docker container,
-            to explain how it fits into the codebase. Answers stream into a side pane with clickable
-            <code>file:line</code> navigation.
+            JetBrains IDE plugin for coding agents (Codex, Antigravity, Claude Code) that run sandboxed in Docker containers.
+            Select code in any editor, ask about it, and get answers in a side pane with clickable
+            <code>file:line</code> links.
+        """.trimIndent()
+        // "What's New" on the Marketplace page. Update it with each version bump.
+        changeNotes = """
+            <ul>
+                <li>Status and error messages now say Antigravity instead of agy.</li>
+            </ul>
         """.trimIndent()
         vendor {
             name = "Kadir Malak"

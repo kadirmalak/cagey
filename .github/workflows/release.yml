@@ -63,7 +63,12 @@ jobs:
           zip=build/distributions/cagey-$VERSION.zip
           signed=build/distributions/cagey-$VERSION-signed.zip
           [ -f "$signed" ] && zip=$signed
-          gh release create "$GITHUB_REF_NAME" "$zip" --title "Cagey $VERSION" --generate-notes
+          # The release already exists when re-running after a failed Marketplace publish.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$zip" --title "Cagey $VERSION" --generate-notes
+          fi
 
       # Only after the first version has been uploaded to the Marketplace by hand
       # and the PUBLISH_TOKEN secret is set.
